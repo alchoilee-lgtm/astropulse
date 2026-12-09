@@ -1,10 +1,17 @@
 extends Area2D
 
+var percent_of_seg_travelled
+var seg
+var songtime
+var hit_window = 0.15
+var current_time
+var last_time = 0.0
 var asteroid = preload("res://scenes/asteroid.tscn")
 var touching = 1
 var direction = -1
 var start = 0
 var jump = 0
+var beat_times = [0.0]
 var positions = [
 	Vector2(540, 559), Vector2(267.0, 286.0), Vector2(531.0, 22.0), Vector2(333.0, -176.0),
 	Vector2(1125.0, -968.0), Vector2(1021.0, -1072.0), Vector2(1125.0, -1176.0), Vector2(832.0, -1468.0),
@@ -88,44 +95,53 @@ func _ready() -> void:
 		var asteroid_clone = asteroid.instantiate()
 		get_parent().add_child.call_deferred(asteroid_clone)
 		asteroid_clone.position = positions[i]
+	
+	for i in range(index - 1):
+		var distance_between = positions[i].distance_to(positions[i + 1])
+		beat_times.append(beat_times[i] + distance_between/800.0)
+
+func _get_song_time():
+	songtime = $Timekeeper.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency()
+	return songtime
 
 
-	   
+func _turn_90_degrees():
+	if direction == -1:
+		rotation = Vector2(-1, -1).angle()
+		direction = 1
+		Global.button_clicked = 2
+		
+	elif direction == 1:
+		rotation = Vector2(1, -1).angle()
+		direction = -1
+		Global.button_clicked = 2
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	print(touching)
+	if Global.button_clicked == 0:
+		pass
+	
+	if start == 0:
+		if Input.is_action_just_pressed("press"):
+			$Timekeeper.play()
+			start = 1
+			jump = 1
+			_turn_90_degrees()
+		return
+	
+	current_time = _get_song_time()
+	current_time = max(last_time, current_time)
+	last_time = current_time
 	
 	if touching < 0:
 		touching = 0
 	
 	
-	if Input.is_action_just_pressed("ui_accept") and position.distance_to(positions[jump]) <  95.0:
-		if jump < positions.size():
-			position = positions[jump]
-			
-		Global.button_clicked = 1
-		jump += 1
-		
-		if start == 0:
-			$Timekeeper.playing = true
-			start = 1
-		  
-	if Global.button_clicked == 0:
-		pass
-		
-		
-	if Global.button_clicked == 1:
-		if direction == -1:
-			rotation = Vector2(-1, -1).angle()
-			direction = 1
-			Global.button_clicked = 2
-			
-		elif direction == 1:
-			rotation = Vector2(1, -1).angle()
-			direction = -1
-			Global.button_clicked = 2
-		
+	if Input.is_action_just_pressed("press") and jump < positions.size():
+		if abs(current_time - beat_times[jump]) <= hit_window:
+			jump += 1
+			_turn_90_degrees()
 		
 	if Global.button_clicked == 2:
-		position += transform.x * 800 * delta
+		seg = jump - 1
+		percent_of_seg_travelled = (current_time - beat_times[seg]) / (beat_times[seg + 1] - beat_times[seg])
+		position = positions[seg].lerp(positions[seg + 1], percent_of_seg_travelled)
