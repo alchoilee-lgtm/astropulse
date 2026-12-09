@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dwsh18avgao7x"]
+
+[ext_resource type="PackedScene" uid="uid://v2tnk32e6nxo" path="res://scenes/ball.tscn" id="1_yqjtg"]
+[ext_resource type="AudioStream" uid="uid://c70o7upxqbqds" path="res://music/Timekeeper.mp3" id="2_lnu2h"]
+
+[node name="game" type="Node2D" unique_id=346863489]
+
+[node name="Ball" parent="." unique_id=745081321 instance=ExtResource("1_yqjtg")]
+
+[node name="Timekeeper" type="AudioStreamPlayer" parent="Ball" unique_id=186620614]
+stream = ExtResource("2_lnu2h")
+
+[node name="Camera2D" type="Camera2D" parent="Ball" unique_id=1867989422]
+zoom = Vector2(0.5, 0.5)
+position_smoothing_enabled = true

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dmnu2m5x8bsuk"]
+
+[ext_resource type="Script" uid="uid://c3u36jhgn2r16" path="res://code/ball_placer.gd" id="1_08gwi"]
+[ext_resource type="Texture2D" uid="uid://bk1dj5dm80q6i" path="res://art/icon.svg" id="2_ouf4g"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2eote"]
+radius = 21.213203
+
+[node name="ball placer" type="Area2D" unique_id=745081321]
+script = ExtResource("1_08gwi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=105193157]
+scale = Vector2(0.39453125, 0.39453125)
+texture = ExtResource("2_ouf4g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1295533450]
+shape = SubResource("CircleShape2D_2eote")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
