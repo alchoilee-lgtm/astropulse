@@ -9,8 +9,19 @@
 
 [node name="Timekeeper" type="AudioStreamPlayer" parent="Ball" unique_id=186620614]
 stream = ExtResource("2_lnu2h")
+playback_type = 1
 
 [node name="Camera2D" type="Camera2D" parent="Ball" unique_id=1867989422]
 zoom = Vector2(0.5, 0.5)
 position_smoothing_enabled = true
-position_smoothing_speed = 10.0
+position_smoothing_speed = 4.18
+rotation_smoothing_enabled = true
+
+[node name="ColorRect" type="ColorRect" parent="Ball/Camera2D" unique_id=1388123493]
+top_level = true
+z_index = -1
+offset_left = -9893.0
+offset_top = -117465.0
+offset_right = 10698.0
+offset_bottom = 7720.0
+color = Color(0.11969999, 0.133245, 0.21, 1)

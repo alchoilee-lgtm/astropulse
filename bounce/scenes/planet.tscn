@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dcin2cemdlnnw"]
+
+[ext_resource type="Script" uid="uid://ddi1pwvpc82gb" path="res://code/planet.gd" id="1_h8ms6"]
+[ext_resource type="Texture2D" uid="uid://cr4q6nd5k3gs4" path="res://art/planet.svg" id="2_ggt7d"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2eote"]
+radius = 435.36285
+
+[node name="Planet" type="Area2D" unique_id=1265639592]
+position = Vector2(9.536743e-07, 1.0728836e-06)
+scale = Vector2(0.18010075, 0.18010075)
+script = ExtResource("1_h8ms6")
+
+[node name="Planet" type="Sprite2D" parent="." unique_id=607791629]
+position = Vector2(-5.722046e-06, -16.657349)
+scale = Vector2(0.90472037, 0.9047204)
+texture = ExtResource("2_ggt7d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1774651458]
+shape = SubResource("CircleShape2D_2eote")
