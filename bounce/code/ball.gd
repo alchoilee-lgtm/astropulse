@@ -13,7 +13,7 @@ var jump = 0
 var beat_times = [0.0]
 
 var asteroid = preload("res://scenes/asteroid.tscn")
-var planet = preload("res://scenes/planet.tscn")
+var rock = preload("res://scenes/planet.tscn")
 
 var positions = [
 	Vector2(540, 559), Vector2(267.0, 286.0), Vector2(531.0, 22.0), Vector2(333.0, -176.0),
@@ -90,21 +90,50 @@ var positions = [
 	Vector2(-26.0, -76173.0), Vector2(-214.0, -76362.0), Vector2(465.0, -77041.0), Vector2(304.0, -77201.0),
 	Vector2(446.0, -77343.0), Vector2(163.0, -77625.0), Vector2(370.0, -77833.0), Vector2(163.0, -78040.0)
 ]
+var rock_positions = [
+	Vector2(610, -453), Vector2(817, -660), Vector2(962, -1338), Vector2(1137, -2131),
+	Vector2(1113, -2979), Vector2(1287, -3789), Vector2(1495, -3998), Vector2(1507, -4640),
+	Vector2(1874, -5677), Vector2(2016, -6243), Vector2(1535, -9118), Vector2(1253, -9400),
+	Vector2(1806, -12454), Vector2(2069, -12717), Vector2(2795, -15762), Vector2(2451, -17932),
+	Vector2(2281, -18102), Vector2(2074, -18310), Vector2(1824, -20369), Vector2(1618, -20575),
+	Vector2(1429, -22027), Vector2(1184, -23725), Vector2(1014, -23895), Vector2(828, -25269),
+	Vector2(732, -25365), Vector2(507, -25590), Vector2(318, -25778), Vector2(-113, -30244),
+	Vector2(-13, -31056), Vector2(-472, -32225), Vector2(-575, -32328), Vector2(-119, -35645),
+	Vector2(-506, -39464), Vector2(-384, -41340), Vector2(-515, -42301), Vector2(-328, -46017),
+	Vector2(-261, -46856), Vector2(-233, -47281), Vector2(-262, -47686), Vector2(-280, -48102),
+	Vector2(-261, -48497), Vector2(-281, -48893), Vector2(-234, -49318), Vector2(-432, -49516),
+	Vector2(-639, -49723), Vector2(-837, -49921), Vector2(-1035, -50119), Vector2(-1129, -51043),
+	Vector2(-1054, -51459), Vector2(-1100, -51807), Vector2(-1007, -52204), Vector2(-1279, -52458),
+	Vector2(-1158, -55127), Vector2(-1137, -55542), Vector2(-1176, -55975), Vector2(-1365, -56164),
+	Vector2(-1554, -56353), Vector2(-1772, -56571), Vector2(-2045, -56844), Vector2(-1525, -58474),
+	Vector2(-1714, -58663), Vector2(-1921, -58870), Vector2(-2118, -60067), Vector2(-2354, -60303),
+	Vector2(-2561, -61774), Vector2(-2846, -63320), Vector2(-2724, -63442), Vector2(-2517, -63649),
+	Vector2(-2261, -65092), Vector2(-2062, -65292), Vector2(-1873, -65480), Vector2(-1703, -66650),
+	Vector2(-1769, -67487), Vector2(-1638, -68374), Vector2(-1601, -69244), Vector2(-1468, -69959),
+	Vector2(-1584, -70791), Vector2(-1467, -71601), Vector2(-1353, -71715), Vector2(-1108, -71960),
+	Vector2(-967, -72101)
+]
 
 
-func _ready() -> void:
-	
+func _ready() -> void:                                           
 	position = Vector2(540, 559)
 	print(positions.size())
 	var index = positions.size()
+	var rock_index = rock_positions.size()
+	
 	for i in index:
 		var asteroid_clone = asteroid.instantiate()
 		get_parent().add_child.call_deferred(asteroid_clone)
 		asteroid_clone.position = positions[i]
-
+	
 	for i in range(index - 1):
 		var distance_between = positions[i].distance_to(positions[i + 1])
 		beat_times.append(beat_times[i] + distance_between/800.0)
+	
+	for i in rock_index:
+		var rock_clone = rock.instantiate()
+		get_parent().add_child.call_deferred(rock_clone)
+		rock_clone.position = rock_positions[i]
 
 func _get_song_time():
 	songtime = $Timekeeper.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency()
@@ -125,6 +154,10 @@ func _turn_90_degrees():
 		Global.button_clicked = 2
 
 func _physics_process(delta: float) -> void:
+	
+	if Input.is_action_just_pressed("left"):
+		rock_positions.append(position)
+		print(rock_positions)
 	if jump > 291:
 		queue_free()                                   
 	if Global.button_clicked == 0:

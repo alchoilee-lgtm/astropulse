@@ -80,6 +80,7 @@ var positions = [
 	Vector2(446.0, -77343.0), Vector2(163.0, -77625.0), Vector2(370.0, -77833.0), Vector2(163.0, -78040.0)
 ]
 
+
 func _ready() -> void:
 	position = Vector2(540.0, 559.0)
 	var index = positions.size()

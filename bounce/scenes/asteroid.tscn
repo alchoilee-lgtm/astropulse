@@ -7,7 +7,7 @@
 size = Vector2(146, 148)
 
 [node name="Asteroid" type="Area2D" unique_id=308687584]
-collision_layer = 2
+collision_layer = 0
 script = ExtResource("1_p0ukn")
 
 [node name="Asteroid" type="Sprite2D" parent="." unique_id=949700485]

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://1yjk85p6inx3"]
+
+[ext_resource type="Texture2D" uid="uid://bawucm6iy6r0a" path="res://art/VFX_P.svg" id="1_7k7pr"]
+[ext_resource type="Script" uid="uid://dfhu4t3p01gy2" path="res://code/perfect.gd" id="2_7k7pr"]
+
+[node name="VfxP" type="Sprite2D" unique_id=578704049]
+z_index = 1
+position = Vector2(0, 7.6293945e-06)
+rotation = 1.5707964
+scale = Vector2(0.091907255, 0.091907255)
+texture = ExtResource("1_7k7pr")
+script = ExtResource("2_7k7pr")
