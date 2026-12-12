@@ -11,9 +11,11 @@ var direction = -1
 var start = 0
 var jump = 0
 var beat_times = [0.0]
+var dead = false
 
 var asteroid = preload("res://scenes/asteroid.tscn")
 var rock = preload("res://scenes/planet.tscn")
+var fade = preload("res://scenes/fade_death.tscn")
 
 var positions = [
 	Vector2(540, 559), Vector2(267.0, 286.0), Vector2(531.0, 22.0), Vector2(333.0, -176.0),
@@ -115,7 +117,8 @@ var rock_positions = [
 ]
 
 
-func _ready() -> void:                                           
+func _ready() -> void:
+	Global.button_clicked = 0                                      
 	position = Vector2(540, 559)
 	print(positions.size())
 	var index = positions.size()
@@ -130,7 +133,7 @@ func _ready() -> void:
 		var distance_between = positions[i].distance_to(positions[i + 1])
 		beat_times.append(beat_times[i] + distance_between/800.0)
 	
-	for i in rock_index:
+	for i in rock_index:         
 		var rock_clone = rock.instantiate()
 		get_parent().add_child.call_deferred(rock_clone)
 		rock_clone.position = rock_positions[i]
@@ -150,10 +153,21 @@ func _turn_90_degrees():
 	elif direction == 1:
 		rotation = Vector2(1, -1).angle()
 		direction = -1
-		$sprites.animation = "water"
+		#$sprites.animation = "water"
 		Global.button_clicked = 2
 
 func _physics_process(delta: float) -> void:
+	
+	if dead:
+		return
+	Global.player_pos = position
+	
+	if position.y < (positions[jump].y - 1300):
+		dead = true
+		var fade_clone = fade.instantiate()
+		get_parent().add_child(fade_clone)
+		await get_tree().create_timer(1.5).timeout
+		get_tree().change_scene_to_file("res://scenes/restart_screen.tscn")
 	
 	if Input.is_action_just_pressed("left"):
 		rock_positions.append(position)

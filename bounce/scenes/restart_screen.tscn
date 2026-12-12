@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://c53fufq3bsvyn"]
+
+[ext_resource type="Script" uid="uid://8rvoi3gd2ouw" path="res://code/restart_screen.gd" id="1_krcxg"]
+[ext_resource type="Texture2D" uid="uid://bwayw1hn5627r" path="res://art/Restart Text End Screen.svg" id="2_ysrky"]
+[ext_resource type="Texture2D" uid="uid://dcfetec64xsus" path="res://art/Reset Text.svg" id="3_fiked"]
+
+[node name="Restart Screen" type="ColorRect" unique_id=379786461]
+top_level = true
+z_index = -1
+offset_left = -7.0
+offset_top = -9.0
+offset_right = 1163.0
+offset_bottom = 655.0
+color = Color(0.11969999, 0.133245, 0.21, 1)
+script = ExtResource("1_krcxg")
+
+[node name="RestartTextEndScreen" type="Sprite2D" parent="." unique_id=1868280877]
+visible = false
+position = Vector2(662.99994, 882)
+scale = Vector2(0.23916325, 0.23916325)
+texture = ExtResource("2_ysrky")
+
+[node name="ResetText" type="Sprite2D" parent="." unique_id=104116550]
+visible = false
+position = Vector2(651, 994)
+scale = Vector2(0.16679196, 0.16679196)
+texture = ExtResource("3_fiked")

@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dwsh18avgao7x"]
+
+[ext_resource type="PackedScene" uid="uid://v2tnk32e6nxo" path="res://scenes/ball.tscn" id="1_yqjtg"]
+[ext_resource type="AudioStream" uid="uid://bel7wb5mw20kk" path="res://music/Timekeeper.mp3" id="2_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://btah2dpyekuhe" path="res://art/particle.svg" id="3_lbhrr"]
+[ext_resource type="Script" uid="uid://cln1b1k25puig" path="res://scenes/cpu_particles_2d.gd" id="3_lnu2h"]
+
+[node name="game" type="Node2D" unique_id=346863489]
+
+[node name="Ball" parent="." unique_id=745081321 instance=ExtResource("1_yqjtg")]
+
+[node name="Timekeeper" type="AudioStreamPlayer" parent="Ball" unique_id=186620614]
+stream = ExtResource("2_lnu2h")
+volume_db = 0.912
+playback_type = 1
+
+[node name="Camera2D" type="Camera2D" parent="Ball" unique_id=1867989422]
+zoom = Vector2(0.5, 0.5)
+position_smoothing_enabled = true
+position_smoothing_speed = 4.18
+rotation_smoothing_enabled = true
+
+[node name="ColorRect" type="ColorRect" parent="Ball/Camera2D" unique_id=1388123493]
+top_level = true
+z_index = -1
+offset_left = -9893.0
+offset_top = -117465.0
+offset_right = 10698.0
+offset_bottom = 7720.0
+color = Color(0.11969999, 0.133245, 0.21, 1)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Ball/Camera2D" unique_id=743264761]
+modulate = Color(0.7031, 0.718675, 0.89, 1)
+top_level = true
+z_index = -1
+position = Vector2(-20, -783)
+amount = 25
+texture = ExtResource("3_lbhrr")
+lifetime = 0.83
+preprocess = 1000.0
+emission_shape = 3
+emission_rect_extents = Vector2(1300, 1)
+direction = Vector2(0, 1)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 1000.0
+initial_velocity_max = 3000.0
+scale_amount_min = 0.01
+scale_amount_max = 0.09
+script = ExtResource("3_lnu2h")
