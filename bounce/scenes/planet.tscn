@@ -1,24 +1,26 @@
-[gd_scene format=3 uid="uid://dcin2cemdlnnw"]
+[gd_scene format=3 uid="uid://c316jnaipvpx"]
 
-[ext_resource type="Script" uid="uid://ddi1pwvpc82gb" path="res://code/planet.gd" id="1_h8ms6"]
-[ext_resource type="Texture2D" uid="uid://cr4q6nd5k3gs4" path="res://art/planet.svg" id="2_ggt7d"]
+[ext_resource type="Texture2D" uid="uid://cr4q6nd5k3gs4" path="res://art/planet.svg" id="1_1odxm"]
+[ext_resource type="Script" uid="uid://la5eyend5oqd" path="res://code/planet.gd" id="1_mtr83"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_2eote"]
-radius = 373.04843
+[sub_resource type="CircleShape2D" id="CircleShape2D_mek2u"]
+radius = 150.0
 
-[node name="Planet" type="Area2D" unique_id=1265639592]
-position = Vector2(9.536743e-07, 1.0728836e-06)
-scale = Vector2(0.18010075, 0.18010075)
+[node name="planet" type="Area2D" unique_id=308687584]
+rotation = 0.7853982
 collision_layer = 0
-script = ExtResource("1_h8ms6")
+script = ExtResource("1_mtr83")
 
-[node name="Planet" type="Sprite2D" parent="." unique_id=607791629]
-position = Vector2(-5.722046e-06, -16.657349)
-scale = Vector2(0.90472037, 0.9047204)
-texture = ExtResource("2_ggt7d")
+[node name="Pivot" type="Marker2D" parent="." unique_id=967732970]
+position = Vector2(150, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1774651458]
-shape = SubResource("CircleShape2D_2eote")
+[node name="Planet" type="Sprite2D" parent="." unique_id=133192447]
+position = Vector2(-9.536743e-07, -0.9999981)
+scale = Vector2(0.12499999, 0.12499999)
+texture = ExtResource("1_1odxm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=99400945]
+shape = SubResource("CircleShape2D_mek2u")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

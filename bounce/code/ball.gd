@@ -1,21 +1,21 @@
 extends Area2D
 
-var percent_of_seg_travelled
-var seg
+
 var songtime       
-var hit_window = 0.1
+var hit_window = 4
 var current_time
 var last_time = 0.0
-var touching = 1
 var direction = -1
 var start = 0
-var jump = 0
 var beat_times = [0.0]
 var dead = false
+var touching = 0
+var turned_on_planet = false
 
 var asteroid = preload("res://scenes/asteroid.tscn")
-var rock = preload("res://scenes/planet.tscn")
+var rock = preload("res://scenes/rock.tscn")
 var fade = preload("res://scenes/fade_death.tscn")
+var planet = preload("res://scenes/planet.tscn")
 
 var positions = [
 	Vector2(540, 559), Vector2(267.0, 286.0), Vector2(531.0, 22.0), Vector2(333.0, -176.0),
@@ -115,9 +115,26 @@ var rock_positions = [
 	Vector2(-1584, -70791), Vector2(-1467, -71601), Vector2(-1353, -71715), Vector2(-1108, -71960),
 	Vector2(-967, -72101)
 ]
-
+var point_types = [
+	 0,  0,  0,  1,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+	 0,  0,  0,  0, -1,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+	 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+	 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+	 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+	 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+	 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+	 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+	 0,  0,  0,  1,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  0,  0,
+	 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  0,  0, -1,  0,
+	 0,  0,  0,  0, -1,  0,  0,  1,  0,  0,  0,  1,  0,  0, -1,  0,  0,  0,  0,  0,
+	-1,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+	 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+	 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+	 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0
+]
 
 func _ready() -> void:
+	Global.jump = 0
 	Global.button_clicked = 0                                      
 	position = Vector2(540, 559)
 	print(positions.size())
@@ -125,9 +142,18 @@ func _ready() -> void:
 	var rock_index = rock_positions.size()
 	
 	for i in index:
-		var asteroid_clone = asteroid.instantiate()
-		get_parent().add_child.call_deferred(asteroid_clone)
-		asteroid_clone.position = positions[i]
+		if point_types[i] == 0:
+			var asteroid_clone = asteroid.instantiate()
+			get_parent().add_child.call_deferred(asteroid_clone)
+			asteroid_clone.position = positions[i]
+		elif point_types[i] == -1 :
+			var planet_clone = planet.instantiate()
+			planet_clone.position = positions[i] - Vector2(150, 0)
+			get_parent().add_child.call_deferred(planet_clone)
+		elif point_types[i] == 1:
+			var planet_clone = planet.instantiate()
+			planet_clone.position = positions[i] + Vector2(150, 0)
+			get_parent().add_child.call_deferred(planet_clone)
 	
 	for i in range(index - 1):
 		var distance_between = positions[i].distance_to(positions[i + 1])
@@ -157,22 +183,16 @@ func _turn_90_degrees():
 		Global.button_clicked = 2
 
 func _physics_process(delta: float) -> void:
-	
+	if Global.jump == 292:
+		queue_free()
 	if dead:
 		return
 	Global.player_pos = position
 	
-	if position.y < (positions[jump].y - 1300):
-		dead = true
-		var fade_clone = fade.instantiate()
-		get_parent().add_child(fade_clone)
-		await get_tree().create_timer(1.5).timeout
-		get_tree().change_scene_to_file("res://scenes/restart_screen.tscn")
-	
 	if Input.is_action_just_pressed("left"):
 		rock_positions.append(position)
 		print(rock_positions)
-	if jump > 291:
+	if Global.jump > 291:
 		queue_free()                                   
 	if Global.button_clicked == 0:
 		pass
@@ -181,25 +201,53 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_just_pressed("press"):
 			$Timekeeper.play()
 			start = 1
-			jump = 1
+			Global.jump = 0
 			_turn_90_degrees()
 		return
 	
+	Global.player_dir = direction
 	current_time = _get_song_time()
 	current_time = max(last_time, current_time)
 	last_time = current_time
 	
-	if touching < 0:
-		touching = 0
 	
-	seg = jump - 1
-	if Input.is_action_just_pressed("press") and jump < positions.size():
-		if abs(current_time - beat_times[jump]) <= hit_window:
-			jump += 1
-			_turn_90_degrees()
-	
+	if Input.is_action_just_pressed("press") and Global.jump < positions.size() and point_types[Global.jump + 1] == 0: #if space pressed and current jump is less than the size of positions list
+		if not touching == 1:
+			_turn_90_degrees() #turn direction
+		if abs(current_time - beat_times[Global.jump + 1]) <= hit_window:
+			Global.jump += 1
+			position = positions[Global.jump]
+			if songtime < beat_times[Global.jump]:
+				position -= transform.x * ((beat_times[Global.jump] - songtime) * 800) #offsets palyer backward when pressed early
+			if songtime > beat_times[Global.jump]:
+				position += transform.x * ((songtime - beat_times[Global.jump]) * 800)#offsets player forward when pressed early
+		elif touching == 0:
+			dead = true
+			var fade_clone = fade.instantiate()
+			get_parent().add_child(fade_clone)
+			await get_tree().create_timer(1.5).timeout
+			get_tree().change_scene_to_file("res://scenes/restart_screen.tscn")
 	
 	if Global.button_clicked == 2:
-		seg = jump - 1
-		percent_of_seg_travelled = (current_time - beat_times[seg]) / (beat_times[seg + 1] - beat_times[seg])
-		position = positions[seg].lerp(positions[seg + 1], percent_of_seg_travelled)
+		if point_types[Global.jump + 1] == 0:
+			position += transform.x * 800 * delta
+		else:
+			if Global.started_rotating == 0:
+				turned_on_planet = false
+				position += transform.x * 800 * delta
+			else:
+				if turned_on_planet == false:
+					_turn_90_degrees()
+					turned_on_planet = true
+				if Input.is_action_pressed("press"):
+					position = Global.planet_orbit_pos
+	
+	
+
+
+func _on_area_entered(area: Area2D) -> void:
+	touching = 1
+
+
+func _on_area_exited(area: Area2D) -> void:
+	touching = 0
