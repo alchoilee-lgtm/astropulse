@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cr4q6nd5k3gs4" path="res://art/planet.svg" id="1_1odxm"]
 [ext_resource type="Script" uid="uid://la5eyend5oqd" path="res://code/planet.gd" id="1_mtr83"]
+[ext_resource type="Texture2D" uid="uid://cas6igpbfh8ch" path="res://art/planet_outline.svg" id="3_ggt7d"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mek2u"]
 radius = 150.0
@@ -21,6 +22,11 @@ texture = ExtResource("1_1odxm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=99400945]
 shape = SubResource("CircleShape2D_mek2u")
+
+[node name="PlanetOutline" type="Sprite2D" parent="." unique_id=1682875795]
+position = Vector2(-1.4142137, 7.0710683)
+scale = Vector2(0.35063386, 0.3506338)
+texture = ExtResource("3_ggt7d")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

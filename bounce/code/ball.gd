@@ -1,8 +1,11 @@
 extends Area2D
 
-
+var jumped_this_frame = false
+var entry_time # for calculaing if planet can be pressed
+var exit_time # for calculaing if planet can be released
+var holding_planet = false
 var songtime       
-var hit_window = 4
+var hit_window = 0.15
 var current_time
 var last_time = 0.0
 var direction = -1
@@ -11,12 +14,19 @@ var beat_times = [0.0]
 var dead = false
 var touching = 0
 var turned_on_planet = false
+var half_curved_line_time = (0.5 * PI * 150) / 1600.
+var released_planet = false
+
 
 var asteroid = preload("res://scenes/asteroid.tscn")
 var rock = preload("res://scenes/rock.tscn")
 var fade = preload("res://scenes/fade_death.tscn")
 var planet = preload("res://scenes/planet.tscn")
+var black_hole = preload("res://scenes/black_hole.tscn")
+var white_hole = preload("res://scenes/white_hole.tscn")
 
+var portal_positions = [Vector2(1353.413, -9299.57), Vector2(2266.516, -18116.47)]
+var portal_types = [-1, 1]
 var positions = [
 	Vector2(540, 559), Vector2(267.0, 286.0), Vector2(531.0, 22.0), Vector2(333.0, -176.0),
 	Vector2(1125.0, -968.0), Vector2(1021.0, -1072.0), Vector2(1125.0, -1176.0), Vector2(832.0, -1468.0),
@@ -94,8 +104,8 @@ var positions = [
 ]
 var rock_positions = [
 	Vector2(610, -453), Vector2(817, -660), Vector2(962, -1338), Vector2(1137, -2131),
-	Vector2(1113, -2979), Vector2(1287, -3789), Vector2(1495, -3998), Vector2(1507, -4640),
-	Vector2(1874, -5677), Vector2(2016, -6243), Vector2(1535, -9118), Vector2(1253, -9400),
+	Vector2(1287, -3789), Vector2(1495, -3998), Vector2(1507, -4640),
+	Vector2(1874, -5677), Vector2(2016, -6243),
 	Vector2(1806, -12454), Vector2(2069, -12717), Vector2(2795, -15762), Vector2(2451, -17932),
 	Vector2(2281, -18102), Vector2(2074, -18310), Vector2(1824, -20369), Vector2(1618, -20575),
 	Vector2(1429, -22027), Vector2(1184, -23725), Vector2(1014, -23895), Vector2(828, -25269),
@@ -116,7 +126,7 @@ var rock_positions = [
 	Vector2(-967, -72101)
 ]
 var point_types = [
-	 0,  0,  0,  1,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+	 0,  0,  0,  0,  2,  2,  2,  0,  0,  0,  0,  0,  0,  0,  0,  1,  0,  0,  0,  0,
 	 0,  0,  0,  0, -1,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
 	 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
 	 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
@@ -135,34 +145,66 @@ var point_types = [
 
 func _ready() -> void:
 	Global.jump = 0
-	Global.button_clicked = 0                                      
+	Global.button_clicked = 0                         
+	Global.play_mode = "jump"        
+	Global.started_rotating = 0     
 	position = Vector2(540, 559)
-	print(positions.size())
 	var index = positions.size()
 	var rock_index = rock_positions.size()
+	
+	#Asteroid and Planet Cloning
 	
 	for i in index:
 		if point_types[i] == 0:
 			var asteroid_clone = asteroid.instantiate()
 			get_parent().add_child.call_deferred(asteroid_clone)
 			asteroid_clone.position = positions[i]
+			asteroid_clone.size = "normal"
 		elif point_types[i] == -1 :
 			var planet_clone = planet.instantiate()
 			planet_clone.position = positions[i] - Vector2(150, 0)
+			planet_clone.planet_side = -1
 			get_parent().add_child.call_deferred(planet_clone)
 		elif point_types[i] == 1:
 			var planet_clone = planet.instantiate()
 			planet_clone.position = positions[i] + Vector2(150, 0)
+			planet_clone.planet_side = 1
 			get_parent().add_child.call_deferred(planet_clone)
+		elif point_types[i] == 2:
+			var asteroid_clone = asteroid.instantiate()
+			get_parent().add_child.call_deferred(asteroid_clone)
+			asteroid_clone.position = positions[i]
+			asteroid_clone.size = "small"
 	
+	#Beat Time list timestamp thing:D
+	
+	var half_trim = 150.0 / sqrt(2.0)
 	for i in range(index - 1):
-		var distance_between = positions[i].distance_to(positions[i + 1])
-		beat_times.append(beat_times[i] + distance_between/800.0)
+		if (point_types[i] == 0 or point_types[i] == 2) and (point_types[i + 1] == 0 or point_types[i + 1] == 2):
+			var distance_between = positions[i].distance_to(positions[i + 1])
+			beat_times.append(beat_times[i] + distance_between/800.0)
+		else:
+			var straight_line_time = (positions[i].distance_to(positions[i + 1]) - half_trim) / 800.0
+			beat_times.append(beat_times[i] + straight_line_time + half_curved_line_time)
+	
+	#Rock Spawner
 	
 	for i in rock_index:         
 		var rock_clone = rock.instantiate()
 		get_parent().add_child.call_deferred(rock_clone)
 		rock_clone.position = rock_positions[i]
+	
+	# Portal Spawner
+	
+	for i in portal_positions.size():
+		if portal_types[i] == -1:
+			var b_hole_clone = black_hole.instantiate()
+			get_parent().add_child.call_deferred(b_hole_clone)
+			b_hole_clone.position = portal_positions[i]
+		if portal_types[i] == 1:
+			var w_hole_clone = white_hole.instantiate()
+			get_parent().add_child.call_deferred(w_hole_clone)
+			w_hole_clone.position = portal_positions[i]
 
 func _get_song_time():
 	songtime = $Timekeeper.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency()
@@ -183,6 +225,7 @@ func _turn_90_degrees():
 		Global.button_clicked = 2
 
 func _physics_process(delta: float) -> void:
+	jumped_this_frame = false
 	if Global.jump == 292:
 		queue_free()
 	if dead:
@@ -190,8 +233,8 @@ func _physics_process(delta: float) -> void:
 	Global.player_pos = position
 	
 	if Input.is_action_just_pressed("left"):
-		rock_positions.append(position)
-		print(rock_positions)
+		portal_positions.append(position)
+		print(portal_positions)
 	if Global.jump > 291:
 		queue_free()                                   
 	if Global.button_clicked == 0:
@@ -199,6 +242,7 @@ func _physics_process(delta: float) -> void:
 	
 	if start == 0:
 		if Input.is_action_just_pressed("press"):
+			jumped_this_frame = true
 			$Timekeeper.play()
 			start = 1
 			Global.jump = 0
@@ -210,8 +254,18 @@ func _physics_process(delta: float) -> void:
 	current_time = max(last_time, current_time)
 	last_time = current_time
 	
+	if point_types[Global.jump + 1] == 2 and abs(current_time - beat_times[Global.jump + 1]) <= 0.05:
+		Global.jump += 1
+		jumped_this_frame = true
+		_turn_90_degrees()
+		position = positions[Global.jump]
+		if songtime < beat_times[Global.jump]:
+				position -= transform.x * ((beat_times[Global.jump] - songtime) * 800) #offsets palyer backward when pressed early
+		if songtime > beat_times[Global.jump]:
+				position += transform.x * ((songtime - beat_times[Global.jump]) * 800)#offsets player forward when pressed earl
 	
-	if Input.is_action_just_pressed("press") and Global.jump < positions.size() and point_types[Global.jump + 1] == 0: #if space pressed and current jump is less than the size of positions list
+	if Input.is_action_just_pressed("press") and Global.jump < positions.size() and point_types[Global.jump + 1] == 0 : #if space pressed and current jump is less than the size of positions list
+		jumped_this_frame = true
 		if not touching == 1:
 			_turn_90_degrees() #turn direction
 		if abs(current_time - beat_times[Global.jump + 1]) <= hit_window:
@@ -229,9 +283,50 @@ func _physics_process(delta: float) -> void:
 			get_tree().change_scene_to_file("res://scenes/restart_screen.tscn")
 	
 	if Global.button_clicked == 2:
-		if point_types[Global.jump + 1] == 0:
+		if point_types[Global.jump + 1] == 0 or point_types[Global.jump + 1] == 2:
 			position += transform.x * 800 * delta
+			holding_planet = false
+			turned_on_planet = false
+			released_planet = false
 		else:
+			entry_time = (beat_times[Global.jump + 1] - half_curved_line_time)
+			exit_time = (beat_times[Global.jump + 1] + half_curved_line_time)
+			
+			
+			if Input.is_action_just_pressed("press") and jumped_this_frame == false and not released_planet and touching == 0:
+				if abs(current_time - entry_time) > (hit_window + 0.15):
+					dead = true
+					var fade_clone = fade.instantiate()
+					get_parent().add_child(fade_clone)
+					await get_tree().create_timer(1.5).timeout
+					get_tree().change_scene_to_file("res://scenes/restart_screen.tscn")
+				holding_planet = true
+			
+			if current_time > exit_time + (hit_window + 0.15):
+					dead = true
+					var fade_clone = fade.instantiate()
+					get_parent().add_child(fade_clone)
+					await get_tree().create_timer(1.5).timeout
+					get_tree().change_scene_to_file("res://scenes/restart_screen.tscn")
+			
+			if Input.is_action_just_released("press") and holding_planet:
+				if abs(current_time - exit_time) > (hit_window + 0.15):
+					dead = true
+					var fade_clone = fade.instantiate()
+					get_parent().add_child(fade_clone)
+					await get_tree().create_timer(1.5).timeout
+					get_tree().change_scene_to_file("res://scenes/restart_screen.tscn")
+				holding_planet = false
+				released_planet = true
+			
+			if current_time > entry_time + hit_window and not holding_planet and not released_planet:
+				dead = true
+				var fade_clone = fade.instantiate()
+				get_parent().add_child(fade_clone)
+				await get_tree().create_timer(1.5).timeout
+				get_tree().change_scene_to_file("res://scenes/restart_screen.tscn")
+			
+			
 			if Global.started_rotating == 0:
 				turned_on_planet = false
 				position += transform.x * 800 * delta
@@ -239,14 +334,18 @@ func _physics_process(delta: float) -> void:
 				if turned_on_planet == false:
 					_turn_90_degrees()
 					turned_on_planet = true
-				if Input.is_action_pressed("press"):
+				
+				if Input.is_action_pressed("press") and holding_planet:
 					position = Global.planet_orbit_pos
-	
-	
-
 
 func _on_area_entered(area: Area2D) -> void:
-	touching = 1
+	if area.is_in_group("hole"):
+		if Global.play_mode == "jump":
+			Global.play_mode = "hole"
+		elif Global.play_mode == "hole":
+			Global.play_mode = "jump"
+	else: 
+		touching = 1
 
 
 func _on_area_exited(area: Area2D) -> void:

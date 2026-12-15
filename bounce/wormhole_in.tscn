@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bui7jvmduxye1"]
+
+[ext_resource type="Texture2D" uid="uid://du5r7mhtymsd4" path="res://art/Wormhole in_g19.svg" id="1_woul8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2eote"]
+radius = 39.20459
+
+[node name="Wormhole_in" type="Area2D" unique_id=1855053067]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=250251764]
+shape = SubResource("CircleShape2D_2eote")
+
+[node name="WormholeInG19" type="Sprite2D" parent="." unique_id=320203216]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("1_woul8")

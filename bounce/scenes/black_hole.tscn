@@ -5,7 +5,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_2eote"]
 radius = 39.20459
 
-[node name="Black Hole" type="Area2D" unique_id=1855053067]
+[node name="Black Hole" type="Area2D" unique_id=1855053067 groups=["hole"]]
 
 [node name="BlackHole" type="Sprite2D" parent="." unique_id=1277755400]
 position = Vector2(-0.99999994, -3.5527137e-15)

@@ -1,25 +1,28 @@
 extends Area2D
 
+var planet_side
 var touching = 0
 var first_time = 0
 var turned_radians = 0.0
 var dir = 0.0
+var was_holding = false
 
 func _process(delta: float) -> void:
 	if touching == 1:
-		if turned_radians >= 1.0 * PI:
+		if Input.is_action_pressed("press"):
+			was_holding = true
+	
+	
+		if was_holding and not Input.is_action_pressed("press"):
 			Global.started_rotating = 0
 			touching = 0
 			Global.jump += 1
 			return
+		
 		if first_time == 0:
 			Global.started_rotating = 1
 			look_at(Global.player_pos)
-			print(rotation_degrees)
-			if Global.player_dir == 1:
-				dir = 1.0 
-			if Global.player_dir == -1:
-				dir = -1.0
+			dir = float(planet_side)
 			first_time = 1
 		var angular_speed = 800.0 / 150.0
 		var step = angular_speed * delta
