@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="210mm"
+   height="297mm"
+   viewBox="0 0 210 297"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   sodipodi:docname="planet.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.48722981"
+     inkscape:cx="181.63913"
+     inkscape:cy="479.23997"
+     inkscape:window-width="1920"
+     inkscape:window-height="1080"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <g
+       id="g8"
+       transform="matrix(2.8618948,0,0,2.8618948,-197.29422,-211.21413)">
+      <path
+         id="path1"
+         style="fill:#f5ab76;fill-opacity:1;stroke-width:3.4;stroke-linecap:round"
+         d="m 140.56193,125.84745 c 0,19.67487 -15.94964,33.6884 -35.62451,33.6884 -19.674876,-1e-5 -34.462842,-15.56242 -34.462841,-35.23729 0,-19.67487 14.787966,-31.752279 34.462841,-31.75228 19.67487,-10e-7 35.62451,13.6263 35.62451,33.30117 z"
+         sodipodi:nodetypes="sssss" />
+      <path
+         style="fill:#f9dfa9;fill-opacity:1;stroke:none;stroke-width:4.665;stroke-linecap:round;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         d="m 77.831811,103.0013 c 0,0 15.368185,4.83956 23.620599,5.0339 11.31573,0.26649 27.49283,-8.51891 27.49283,-8.51891 l 9.05264,14.63468 -37.31992,4.72647 -27.880048,-5.42112 z"
+         id="path5"
+         sodipodi:nodetypes="csccccc" />
+      <path
+         style="fill:#dc873f;fill-opacity:1;stroke:none;stroke-width:4.665;stroke-linecap:round;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         d="m 72.41069,111.52021 c 0,0 17.374403,5.14085 26.331161,5.42112 12.899179,0.40363 38.335069,-5.42112 38.335069,-5.42112 l 3.48501,12.39113 c 0,0 -28.39398,3.45053 -42.207302,3.48501 -9.42328,0.0235 -27.49283,-3.09778 -27.49283,-3.09778 z"
+         id="path6"
+         sodipodi:nodetypes="csccscc" />
+      <path
+         style="fill:#8c5120;fill-opacity:1;stroke:none;stroke-width:4.665;stroke-linecap:round;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         d="m 70.861798,123.91134 c 0,0 27.87089,3.89168 43.756192,1.93611 6.8666,-0.84532 24.39505,-6.97001 24.39505,-6.97001 l 1.93611,3.87223 -1.16167,10.0678 c 0,0 -26.72042,7.11113 -40.271183,6.19556 -9.534991,-0.64424 -27.49283,-8.13168 -27.49283,-8.13168 z"
+         id="path7"
+         sodipodi:nodetypes="cscccscc" />
+      <path
+         style="fill:#c47c4b;fill-opacity:1;stroke:none;stroke-width:4.665;stroke-linecap:round;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         d="m 75.508473,142.49804 c 0,0 14.872255,5.44439 24.395045,6.19557 8.971302,0.70767 32.186092,-1.84318 32.186092,-1.84318 l -0.82103,2.61762 -13.55281,7.74446 -10.45502,1.93612 -13.165575,-1.93612 -12.391134,-5.80834 z"
+         id="path8"
+         sodipodi:nodetypes="csccccccc" />
+      <path
+         id="path1-1"
+         style="fill:none;stroke:#f9dfa9;stroke-width:2.7;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1"
+         d="m 140.62096,125.68051 c 0,19.67487 -15.94964,33.6884 -35.62451,33.6884 -19.674887,-1e-5 -34.462853,-15.56242 -34.462852,-35.23729 0,-19.67487 14.787966,-31.752287 34.462852,-31.752288 19.67487,-1e-6 35.62451,13.626308 35.62451,33.301178 z"
+         sodipodi:nodetypes="sssss" />
+    </g>
+  </g>
+</svg>

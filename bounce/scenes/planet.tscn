@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c316jnaipvpx"]
 
-[ext_resource type="Texture2D" uid="uid://cr4q6nd5k3gs4" path="res://art/planet.svg" id="1_1odxm"]
 [ext_resource type="Script" uid="uid://la5eyend5oqd" path="res://code/planet.gd" id="1_mtr83"]
-[ext_resource type="Texture2D" uid="uid://cas6igpbfh8ch" path="res://art/planet_outline.svg" id="3_ggt7d"]
+[ext_resource type="Texture2D" uid="uid://b1p8sk7errmw2" path="res://art/planet2.svg" id="2_ggt7d"]
+[ext_resource type="Texture2D" uid="uid://bs5jywybd07wb" path="res://art/planetring.svg" id="3_0k1rn"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mek2u"]
 radius = 150.0
@@ -15,18 +15,30 @@ script = ExtResource("1_mtr83")
 [node name="Pivot" type="Marker2D" parent="." unique_id=967732970]
 position = Vector2(150, 0)
 
-[node name="Planet" type="Sprite2D" parent="." unique_id=133192447]
-position = Vector2(-9.536743e-07, -0.9999981)
-scale = Vector2(0.12499999, 0.12499999)
-texture = ExtResource("1_1odxm")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=99400945]
 shape = SubResource("CircleShape2D_mek2u")
 
-[node name="PlanetOutline" type="Sprite2D" parent="." unique_id=1682875795]
-position = Vector2(-1.4142137, 7.0710683)
-scale = Vector2(0.35063386, 0.3506338)
-texture = ExtResource("3_ggt7d")
+[node name="Planet2" type="Sprite2D" parent="." unique_id=1237162725]
+position = Vector2(-4.7683716e-07, 1.1920929e-07)
+rotation = 0.7853982
+scale = Vector2(0.09918798, 0.09918799)
+texture = ExtResource("2_ggt7d")
+region_enabled = true
+region_rect = Rect2(5638, 9082, 871, 895)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="." unique_id=1977826878]
+position = Vector2(-0.7071066, -0.7071066)
+scale = Vector2(0.21889684, 0.21889684)
+remote_path = NodePath("../Planetring")
+update_rotation = false
+
+[node name="Planetring" type="Sprite2D" parent="." unique_id=1776221184]
+top_level = true
+position = Vector2(-1.9999998, -2.0000002)
+scale = Vector2(0.24516244, 0.24516244)
+texture = ExtResource("3_0k1rn")
+region_enabled = true
+region_rect = Rect2(4303, 7143, 1267, 1255)
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

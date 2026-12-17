@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c53fufq3bsvyn"]
 
 [ext_resource type="Script" uid="uid://8rvoi3gd2ouw" path="res://code/restart_screen.gd" id="1_krcxg"]
-[ext_resource type="Texture2D" uid="uid://bwayw1hn5627r" path="res://art/Restart Text End Screen.svg" id="2_ysrky"]
-[ext_resource type="Texture2D" uid="uid://dcfetec64xsus" path="res://art/Reset Text.svg" id="3_fiked"]
+[ext_resource type="Texture2D" uid="uid://bwayw1hn5627r" path="res://old art/Restart Text End Screen.svg" id="2_ysrky"]
+[ext_resource type="Texture2D" uid="uid://dcfetec64xsus" path="res://old art/Reset Text.svg" id="3_fiked"]
 
 [node name="Restart Screen" type="ColorRect" unique_id=379786461]
 top_level = true

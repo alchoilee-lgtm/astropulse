@@ -1,16 +1,19 @@
 [gd_scene format=3 uid="uid://dvn8rirv5q2dv"]
 
-[ext_resource type="Texture2D" uid="uid://07a4d4esjrla" path="res://art/White Hole_g9.svg" id="1_y04v7"]
+[ext_resource type="Texture2D" uid="uid://bvtjoki2sdfpd" path="res://art/whiteyhole.svg" id="1_gbg4l"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2eote"]
 radius = 39.20459
 
 [node name="White Hole" type="Area2D" unique_id=1855053067 groups=["hole"]]
+collision_layer = 8
 
-[node name="WhiteHoleG9" type="Sprite2D" parent="." unique_id=1566733723]
-position = Vector2(-1, 0)
-scale = Vector2(0.04, 0.04)
-texture = ExtResource("1_y04v7")
+[node name="Whiteyhole" type="Sprite2D" parent="." unique_id=1574007009]
+position = Vector2(-1, -3)
+scale = Vector2(0.161, 0.161)
+texture = ExtResource("1_gbg4l")
+region_enabled = true
+region_rect = Rect2(5333, 8032, 1110, 1158)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=250251764]
 shape = SubResource("CircleShape2D_2eote")

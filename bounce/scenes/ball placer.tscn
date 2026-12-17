@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dmnu2m5x8bsuk"]
 
 [ext_resource type="Script" uid="uid://c3u36jhgn2r16" path="res://code/ball_placer.gd" id="1_08gwi"]
-[ext_resource type="Texture2D" uid="uid://bk1dj5dm80q6i" path="res://art/icon.svg" id="2_ouf4g"]
+[ext_resource type="Texture2D" uid="uid://bk1dj5dm80q6i" path="res://old art/icon.svg" id="2_ouf4g"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2eote"]
 radius = 21.213203

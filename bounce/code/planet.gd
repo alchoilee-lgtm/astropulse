@@ -4,10 +4,14 @@ var planet_side
 var touching = 0
 var first_time = 0
 var turned_radians = 0.0
-var dir = 0.0
 var was_holding = false
+var dir
+
+func _ready():
+	dir = float(planet_side)
 
 func _process(delta: float) -> void:
+	$Planetring.rotation += 800.0 / 150.0 * delta * dir
 	if touching == 1:
 		if Input.is_action_pressed("press"):
 			was_holding = true
@@ -22,7 +26,6 @@ func _process(delta: float) -> void:
 		if first_time == 0:
 			Global.started_rotating = 1
 			look_at(Global.player_pos)
-			dir = float(planet_side)
 			first_time = 1
 		var angular_speed = 800.0 / 150.0
 		var step = angular_speed * delta

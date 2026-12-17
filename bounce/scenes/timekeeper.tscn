@@ -2,9 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://v2tnk32e6nxo" path="res://scenes/ball.tscn" id="1_yqjtg"]
 [ext_resource type="AudioStream" uid="uid://bel7wb5mw20kk" path="res://music/Timekeeper.mp3" id="2_lnu2h"]
-[ext_resource type="Texture2D" uid="uid://btah2dpyekuhe" path="res://art/particle.svg" id="3_lbhrr"]
-[ext_resource type="Script" uid="uid://cln1b1k25puig" path="res://code/cpu_particles_2d.gd" id="3_lnu2h"]
-[ext_resource type="Script" uid="uid://bmouxky4j2v7e" path="res://scenes/camera_2d.gd" id="3_w3fie"]
+[ext_resource type="Script" uid="uid://bmouxky4j2v7e" path="res://code/camera_2d.gd" id="3_w3fie"]
+[ext_resource type="Texture2D" uid="uid://cdy6xjj6q4a0l" path="res://art/bg.svg" id="4_xlmnl"]
 
 [node name="game" type="Node2D" unique_id=346863489]
 
@@ -27,31 +26,8 @@ position_smoothing_speed = 4.18
 rotation_smoothing_enabled = true
 script = ExtResource("3_w3fie")
 
-[node name="ColorRect" type="ColorRect" parent="Camera2D" unique_id=1388123493]
-top_level = true
-z_index = -1
-offset_left = -9893.0
-offset_top = -117465.0
-offset_right = 10698.0
-offset_bottom = 7720.0
-color = Color(0.11969999, 0.133245, 0.21, 1)
-
-[node name="CPUParticles2D" type="CPUParticles2D" parent="Camera2D" unique_id=743264761]
-modulate = Color(0.7031, 0.718675, 0.89, 1)
-top_level = true
-z_index = -1
-position = Vector2(-20, -783)
-amount = 25
-texture = ExtResource("3_lbhrr")
-lifetime = 0.83
-preprocess = 1000.0
-emission_shape = 3
-emission_rect_extents = Vector2(1300, 1)
-direction = Vector2(0, 1)
-spread = 0.0
-gravity = Vector2(0, 0)
-initial_velocity_min = 1000.0
-initial_velocity_max = 3000.0
-scale_amount_min = 0.01
-scale_amount_max = 0.09
-script = ExtResource("3_lnu2h")
+[node name="Bg" type="Sprite2D" parent="Camera2D" unique_id=420553334]
+z_index = -10
+position = Vector2(521.4995, -43596.5)
+scale = Vector2(41.227966, 105.060555)
+texture = ExtResource("4_xlmnl")

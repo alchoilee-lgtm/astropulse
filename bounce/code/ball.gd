@@ -5,7 +5,7 @@ var entry_time # for calculaing if planet can be pressed
 var exit_time # for calculaing if planet can be released
 var holding_planet = false
 var songtime       
-var hit_window = 0.15
+var hit_window = 0.1
 var current_time
 var last_time = 0.0
 var direction = -1
@@ -20,11 +20,34 @@ var released_planet = false
 
 var asteroid = preload("res://scenes/asteroid.tscn")
 var rock = preload("res://scenes/rock.tscn")
-var fade = preload("res://scenes/fade_death.tscn")
 var planet = preload("res://scenes/planet.tscn")
 var black_hole = preload("res://scenes/black_hole.tscn")
 var white_hole = preload("res://scenes/white_hole.tscn")
 
+
+var collectable_positions = [
+	Vector2(610, -453), Vector2(817, -660), Vector2(962, -1338), Vector2(1137, -2131),
+	Vector2(1287, -3789), Vector2(1495, -3998), Vector2(1507, -4640),
+	Vector2(1874, -5677), Vector2(2016, -6243),
+	Vector2(1806, -12454), Vector2(2069, -12717), Vector2(2795, -15762), Vector2(2451, -17932),
+	Vector2(2281, -18102), Vector2(2074, -18310), Vector2(1824, -20369), Vector2(1618, -20575),
+	Vector2(1429, -22027), Vector2(1184, -23725), Vector2(1014, -23895), Vector2(828, -25269),
+	Vector2(732, -25365), Vector2(507, -25590), Vector2(318, -25778), Vector2(-113, -30244),
+	Vector2(-13, -31056), Vector2(-472, -32225), Vector2(-575, -32328), Vector2(-119, -35645),
+	Vector2(-506, -39464), Vector2(-384, -41340), Vector2(-515, -42301), Vector2(-328, -46017),
+	Vector2(-261, -46856), Vector2(-233, -47281), Vector2(-262, -47686), Vector2(-280, -48102),
+	Vector2(-261, -48497), Vector2(-281, -48893), Vector2(-234, -49318), Vector2(-432, -49516),
+	Vector2(-639, -49723), Vector2(-837, -49921), Vector2(-1035, -50119), Vector2(-1129, -51043),
+	Vector2(-1054, -51459), Vector2(-1100, -51807), Vector2(-1007, -52204), Vector2(-1279, -52458),
+	Vector2(-1158, -55127), Vector2(-1137, -55542), Vector2(-1176, -55975), Vector2(-1365, -56164),
+	Vector2(-1554, -56353), Vector2(-1772, -56571), Vector2(-2045, -56844), Vector2(-1525, -58474),
+	Vector2(-1714, -58663), Vector2(-1921, -58870), Vector2(-2118, -60067), Vector2(-2354, -60303),
+	Vector2(-2561, -61774), Vector2(-2846, -63320), Vector2(-2724, -63442), Vector2(-2517, -63649),
+	Vector2(-2261, -65092), Vector2(-2062, -65292), Vector2(-1873, -65480), Vector2(-1703, -66650),
+	Vector2(-1769, -67487), Vector2(-1638, -68374), Vector2(-1601, -69244), Vector2(-1468, -69959),
+	Vector2(-1584, -70791), Vector2(-1467, -71601), Vector2(-1353, -71715), Vector2(-1108, -71960),
+	Vector2(-967, -72101)
+]
 var portal_positions = [Vector2(1353.413, -9299.57), Vector2(2266.516, -18116.47)]
 var portal_types = [-1, 1]
 var positions = [
@@ -102,31 +125,8 @@ var positions = [
 	Vector2(-26.0, -76173.0), Vector2(-214.0, -76362.0), Vector2(465.0, -77041.0), Vector2(304.0, -77201.0),
 	Vector2(446.0, -77343.0), Vector2(163.0, -77625.0), Vector2(370.0, -77833.0), Vector2(163.0, -78040.0)
 ]
-var rock_positions = [
-	Vector2(610, -453), Vector2(817, -660), Vector2(962, -1338), Vector2(1137, -2131),
-	Vector2(1287, -3789), Vector2(1495, -3998), Vector2(1507, -4640),
-	Vector2(1874, -5677), Vector2(2016, -6243),
-	Vector2(1806, -12454), Vector2(2069, -12717), Vector2(2795, -15762), Vector2(2451, -17932),
-	Vector2(2281, -18102), Vector2(2074, -18310), Vector2(1824, -20369), Vector2(1618, -20575),
-	Vector2(1429, -22027), Vector2(1184, -23725), Vector2(1014, -23895), Vector2(828, -25269),
-	Vector2(732, -25365), Vector2(507, -25590), Vector2(318, -25778), Vector2(-113, -30244),
-	Vector2(-13, -31056), Vector2(-472, -32225), Vector2(-575, -32328), Vector2(-119, -35645),
-	Vector2(-506, -39464), Vector2(-384, -41340), Vector2(-515, -42301), Vector2(-328, -46017),
-	Vector2(-261, -46856), Vector2(-233, -47281), Vector2(-262, -47686), Vector2(-280, -48102),
-	Vector2(-261, -48497), Vector2(-281, -48893), Vector2(-234, -49318), Vector2(-432, -49516),
-	Vector2(-639, -49723), Vector2(-837, -49921), Vector2(-1035, -50119), Vector2(-1129, -51043),
-	Vector2(-1054, -51459), Vector2(-1100, -51807), Vector2(-1007, -52204), Vector2(-1279, -52458),
-	Vector2(-1158, -55127), Vector2(-1137, -55542), Vector2(-1176, -55975), Vector2(-1365, -56164),
-	Vector2(-1554, -56353), Vector2(-1772, -56571), Vector2(-2045, -56844), Vector2(-1525, -58474),
-	Vector2(-1714, -58663), Vector2(-1921, -58870), Vector2(-2118, -60067), Vector2(-2354, -60303),
-	Vector2(-2561, -61774), Vector2(-2846, -63320), Vector2(-2724, -63442), Vector2(-2517, -63649),
-	Vector2(-2261, -65092), Vector2(-2062, -65292), Vector2(-1873, -65480), Vector2(-1703, -66650),
-	Vector2(-1769, -67487), Vector2(-1638, -68374), Vector2(-1601, -69244), Vector2(-1468, -69959),
-	Vector2(-1584, -70791), Vector2(-1467, -71601), Vector2(-1353, -71715), Vector2(-1108, -71960),
-	Vector2(-967, -72101)
-]
 var point_types = [
-	 0,  0,  0,  0,  2,  2,  2,  0,  0,  0,  0,  0,  0,  0,  0,  1,  0,  0,  0,  0,
+	 0,  0,  0,  0,  2,  2,  2,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
 	 0,  0,  0,  0, -1,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
 	 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
 	 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
@@ -144,13 +144,15 @@ var point_types = [
 ]
 
 func _ready() -> void:
+	print(collectable_positions.size())
 	Global.jump = 0
 	Global.button_clicked = 0                         
 	Global.play_mode = "jump"        
 	Global.started_rotating = 0     
 	position = Vector2(540, 559)
+	Global.player_pos = position
 	var index = positions.size()
-	var rock_index = rock_positions.size()
+	var collectable_index = collectable_positions.size()
 	
 	#Asteroid and Planet Cloning
 	
@@ -159,6 +161,7 @@ func _ready() -> void:
 			var asteroid_clone = asteroid.instantiate()
 			get_parent().add_child.call_deferred(asteroid_clone)
 			asteroid_clone.position = positions[i]
+			asteroid_clone.id = i
 			asteroid_clone.size = "normal"
 		elif point_types[i] == -1 :
 			var planet_clone = planet.instantiate()
@@ -189,10 +192,10 @@ func _ready() -> void:
 	
 	#Rock Spawner
 	
-	for i in rock_index:         
+	for i in collectable_index:         
 		var rock_clone = rock.instantiate()
 		get_parent().add_child.call_deferred(rock_clone)
-		rock_clone.position = rock_positions[i]
+		rock_clone.position = collectable_positions[i]
 	
 	# Portal Spawner
 	
@@ -210,18 +213,22 @@ func _get_song_time():
 	songtime = $Timekeeper.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency()
 	return songtime
 
+func _die():
+	if dead:
+		return
+	dead = true
+	await get_tree().create_timer(0.5).timeout
+	get_tree().change_scene_to_file("res://scenes/restart_screen.tscn")
 
 func _turn_90_degrees():
 	if direction == -1:
 		rotation = Vector2(-1, -1).angle()
 		direction = 1
-		$sprites.animation = "fire"
 		Global.button_clicked = 2
 		
 	elif direction == 1:
 		rotation = Vector2(1, -1).angle()
 		direction = -1
-		#$sprites.animation = "water"
 		Global.button_clicked = 2
 
 func _physics_process(delta: float) -> void:
@@ -231,6 +238,7 @@ func _physics_process(delta: float) -> void:
 	if dead:
 		return
 	Global.player_pos = position
+	
 	
 	if Input.is_action_just_pressed("left"):
 		portal_positions.append(position)
@@ -276,11 +284,7 @@ func _physics_process(delta: float) -> void:
 			if songtime > beat_times[Global.jump]:
 				position += transform.x * ((songtime - beat_times[Global.jump]) * 800)#offsets player forward when pressed early
 		elif touching == 0:
-			dead = true
-			var fade_clone = fade.instantiate()
-			get_parent().add_child(fade_clone)
-			await get_tree().create_timer(1.5).timeout
-			get_tree().change_scene_to_file("res://scenes/restart_screen.tscn")
+			_die()
 	
 	if Global.button_clicked == 2:
 		if point_types[Global.jump + 1] == 0 or point_types[Global.jump + 1] == 2:
@@ -294,37 +298,21 @@ func _physics_process(delta: float) -> void:
 			
 			
 			if Input.is_action_just_pressed("press") and jumped_this_frame == false and not released_planet and touching == 0:
-				if abs(current_time - entry_time) > (hit_window + 0.15):
-					dead = true
-					var fade_clone = fade.instantiate()
-					get_parent().add_child(fade_clone)
-					await get_tree().create_timer(1.5).timeout
-					get_tree().change_scene_to_file("res://scenes/restart_screen.tscn")
+				if (current_time - entry_time) < -0.3 or (current_time - entry_time) > 0.1 :
+					_die()
 				holding_planet = true
 			
-			if current_time > exit_time + (hit_window + 0.15):
-					dead = true
-					var fade_clone = fade.instantiate()
-					get_parent().add_child(fade_clone)
-					await get_tree().create_timer(1.5).timeout
-					get_tree().change_scene_to_file("res://scenes/restart_screen.tscn")
+			if current_time > exit_time + (hit_window + 0.20):
+					_die()
 			
 			if Input.is_action_just_released("press") and holding_planet:
-				if abs(current_time - exit_time) > (hit_window + 0.15):
-					dead = true
-					var fade_clone = fade.instantiate()
-					get_parent().add_child(fade_clone)
-					await get_tree().create_timer(1.5).timeout
-					get_tree().change_scene_to_file("res://scenes/restart_screen.tscn")
+				if abs(current_time - exit_time) > (hit_window + 0.20):
+					_die()
 				holding_planet = false
 				released_planet = true
 			
 			if current_time > entry_time + hit_window and not holding_planet and not released_planet:
-				dead = true
-				var fade_clone = fade.instantiate()
-				get_parent().add_child(fade_clone)
-				await get_tree().create_timer(1.5).timeout
-				get_tree().change_scene_to_file("res://scenes/restart_screen.tscn")
+				_die()
 			
 			
 			if Global.started_rotating == 0:
@@ -337,6 +325,9 @@ func _physics_process(delta: float) -> void:
 				
 				if Input.is_action_pressed("press") and holding_planet:
 					position = Global.planet_orbit_pos
+	
+	if current_time - 0.11 > beat_times[Global.jump + 1] and point_types[Global.jump + 1] == 0:
+		_die()
 
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("hole"):

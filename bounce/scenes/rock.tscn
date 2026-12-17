@@ -1,25 +1,27 @@
 [gd_scene format=3 uid="uid://dcin2cemdlnnw"]
 
 [ext_resource type="Script" uid="uid://ddi1pwvpc82gb" path="res://code/rock.gd" id="1_mek2u"]
-[ext_resource type="Texture2D" uid="uid://bdc7kbc17p5xw" path="res://art/asteroid.svg" id="2_mek2u"]
+[ext_resource type="Texture2D" uid="uid://cbdb1v4f6lqx5" path="res://art/star.svg" id="2_mek2u"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2eote"]
-radius = 544.2531
+radius = 252.86505
 
 [node name="Rock" type="Area2D" unique_id=1265639592]
 position = Vector2(9.536743e-07, 1.0728836e-06)
 scale = Vector2(0.18010075, 0.18010075)
-collision_layer = 0
+collision_layer = 8
 script = ExtResource("1_mek2u")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1774651458]
-scale = Vector2(0.99999994, 0.99999994)
+position = Vector2(5.684342e-14, 0)
 shape = SubResource("CircleShape2D_2eote")
 
-[node name="Asteroid" type="Sprite2D" parent="." unique_id=1330122257]
-position = Vector2(22.20987, 11.104858)
-scale = Vector2(1.4484537, 1.4484537)
+[node name="Star" type="Sprite2D" parent="." unique_id=420815713]
+modulate = Color(1, 0.91775256, 0.71455765, 1)
+scale = Vector2(0.67416537, 0.67416537)
 texture = ExtResource("2_mek2u")
+region_enabled = true
+region_rect = Rect2(2313, 7238, 690, 685)
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

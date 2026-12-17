@@ -1,45 +1,35 @@
 [gd_scene format=3 uid="uid://v2tnk32e6nxo"]
 
 [ext_resource type="Script" uid="uid://dsg7aw44enqvr" path="res://code/ball.gd" id="1_41u45"]
-[ext_resource type="Texture2D" uid="uid://bebqjhe1vc7px" path="res://art/fire_player.svg" id="2_f7cbr"]
-[ext_resource type="Texture2D" uid="uid://msgnbtjrng5t" path="res://art/water_player.svg" id="3_4dx81"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_2eote"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_f7cbr")
-}],
-"loop": 1,
-"name": &"fire",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("3_4dx81")
-}],
-"loop": 1,
-"name": &"water",
-"speed": 5.0
-}]
+[ext_resource type="Texture2D" uid="uid://bpv2gwdq7741h" path="res://art/player10.svg" id="2_cxlvu"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2eote"]
-radius = 21.213203
+radius = 42.0119
 
 [node name="Ball" type="Area2D" unique_id=745081321]
 z_index = 1
-collision_mask = 3
+collision_mask = 11
 script = ExtResource("1_41u45")
 
-[node name="sprites" type="AnimatedSprite2D" parent="." unique_id=972033979]
-position = Vector2(-47.000004, 4.7683716e-07)
+[node name="Player10" type="Sprite2D" parent="." unique_id=790275634]
+modulate = Color(18.892157, 18.892157, 18.892157, 1)
+position = Vector2(-9.536743e-07, -5.684342e-14)
 rotation = 1.5707964
-scale = Vector2(0.13392383, 0.13392383)
-sprite_frames = SubResource("SpriteFrames_2eote")
-animation = &"fire"
+scale = Vector2(0.11742525, 0.11742527)
+texture = ExtResource("2_cxlvu")
+region_enabled = true
+region_rect = Rect2(4230, 7902, 759, 757)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1295533450]
 shape = SubResource("CircleShape2D_2eote")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=396584896]
+z_index = -1
+amount = 64
+lifetime = 5.0
+gravity = Vector2(0, 0)
+scale_amount_min = 15.0
+scale_amount_max = 15.0
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

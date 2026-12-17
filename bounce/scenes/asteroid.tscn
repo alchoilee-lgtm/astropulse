@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://niu56n1p046j"]
 
 [ext_resource type="Script" uid="uid://citpblg8y6o18" path="res://code/asteroid.gd" id="1_p0ukn"]
-[ext_resource type="Texture2D" uid="uid://bdc7kbc17p5xw" path="res://art/asteroid.svg" id="2_6mo6b"]
+[ext_resource type="Texture2D" uid="uid://cbxbmhv24hpsg" path="res://art/asteroid2.svg" id="2_6mo6b"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xlmnl"]
 radius = 53.08484
@@ -10,13 +10,14 @@ radius = 53.08484
 collision_layer = 0
 script = ExtResource("1_p0ukn")
 
+[node name="Asteroid2" type="Sprite2D" parent="." unique_id=1479968249]
+scale = Vector2(0.18800241, 0.18800241)
+texture = ExtResource("2_6mo6b")
+region_enabled = true
+region_rect = Rect2(3112, 6912, 622, 622)
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=99400945]
 shape = SubResource("CircleShape2D_xlmnl")
-
-[node name="Asteroid" type="Sprite2D" parent="." unique_id=949700485]
-position = Vector2(-1.9073486e-06, 1.9073486e-06)
-scale = Vector2(0.13523299, 0.13523299)
-texture = ExtResource("2_6mo6b")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

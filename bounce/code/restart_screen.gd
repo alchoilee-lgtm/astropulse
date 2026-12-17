@@ -9,13 +9,13 @@ func _ready() -> void:
 	$RestartTextEndScreen.visible = true
 	for i in range(10):
 		$RestartTextEndScreen.modulate.a += 0.1
-		await get_tree().create_timer(0.1).timeout
+		await get_tree().create_timer(0.01).timeout
 	await get_tree().create_timer(1).timeout
 	$ResetText.modulate.a = 0
 	$ResetText.visible = true
 	for i in range(10):
 		$ResetText.modulate.a += 0.1
-		await get_tree().create_timer(0.1).timeout
+		await get_tree().create_timer(0.01).timeout
 	finished_animation = true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

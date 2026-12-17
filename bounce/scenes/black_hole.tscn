@@ -1,16 +1,19 @@
 [gd_scene format=3 uid="uid://e418fp3wko5x"]
 
-[ext_resource type="Texture2D" uid="uid://dw4persyhvl11" path="res://art/Black Hole_g17.svg" id="1_sjfy6"]
+[ext_resource type="Texture2D" uid="uid://4w2kvvbpx1se" path="res://art/blackyhole.svg" id="1_fhwcw"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2eote"]
 radius = 39.20459
 
 [node name="Black Hole" type="Area2D" unique_id=1855053067 groups=["hole"]]
+collision_layer = 8
 
-[node name="BlackHole" type="Sprite2D" parent="." unique_id=1277755400]
-position = Vector2(-0.99999994, -3.5527137e-15)
-scale = Vector2(0.04, 0.04)
-texture = ExtResource("1_sjfy6")
+[node name="Blackyhole" type="Sprite2D" parent="." unique_id=1957114007]
+position = Vector2(8.000004, -5)
+scale = Vector2(0.16139895, 0.16139896)
+texture = ExtResource("1_fhwcw")
+region_enabled = true
+region_rect = Rect2(5441, 6866, 1158, 1190)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=250251764]
 shape = SubResource("CircleShape2D_2eote")

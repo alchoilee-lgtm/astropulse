@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bn18adbn8uc0y"]
 
 [ext_resource type="Script" uid="uid://biqd6wwe27d4d" path="res://code/menu.gd" id="1_mhnvy"]
-[ext_resource type="Texture2D" uid="uid://ccfvbrm8xxlny" path="res://art/Play.svg" id="2_4ytvr"]
-[ext_resource type="Texture2D" uid="uid://fsmsgxaihqu" path="res://art/Exit.svg" id="3_g3eks"]
-[ext_resource type="Texture2D" uid="uid://bw3t7kxplheh0" path="res://art/selector.svg" id="4_v86rl"]
+[ext_resource type="Texture2D" uid="uid://ccfvbrm8xxlny" path="res://old art/Play.svg" id="2_4ytvr"]
+[ext_resource type="Texture2D" uid="uid://fsmsgxaihqu" path="res://old art/Exit.svg" id="3_g3eks"]
+[ext_resource type="Texture2D" uid="uid://bw3t7kxplheh0" path="res://old art/selector.svg" id="4_v86rl"]
 
 [node name="Menu" type="Node2D" unique_id=1097745599]
 script = ExtResource("1_mhnvy")

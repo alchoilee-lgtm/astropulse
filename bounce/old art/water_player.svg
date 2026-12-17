@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="210mm"
+   height="297mm"
+   viewBox="0 0 210 297"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   sodipodi:docname="water_player.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.58876855"
+     inkscape:cx="58.59688"
+     inkscape:cy="547.75345"
+     inkscape:window-width="1920"
+     inkscape:window-height="916"
+     inkscape:window-x="0"
+     inkscape:window-y="30"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="g3" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <g
+       id="g3"
+       transform="translate(0.39971418,-3.5974276)">
+      <path
+         id="path25"
+         style="fill:#dfdfdf;fill-opacity:1;stroke:#314bab;stroke-width:13.5135;stroke-dasharray:none;stroke-opacity:0.52307701"
+         d="m 104.56962,11.194947 c -13.027632,0 -25.411246,2.820634 -36.598779,7.898415 a 19.425548,15.725442 0 0 1 0.03465,0.940883 19.425548,15.725442 0 0 1 -19.425952,15.724782 19.425548,15.725442 0 0 1 -4.819421,-0.491917 c -5.10473,4.756343 -9.674393,10.103741 -13.606065,15.935404 a 12.71911,16.419213 0 0 1 2.237884,9.300733 12.71911,16.419213 0 0 1 -12.719225,16.4204 12.71911,16.419213 0 0 1 -1.576913,-0.127472 c -2.510494,8.485324 -3.860525,17.486689 -3.860525,26.810255 0,18.23624 -1.31768,51.32054 4.743209,84.59069 a 14.390047,14.390047 0 0 1 14.190824,14.38898 14.390047,14.390047 0 0 1 -7.406497,12.58205 c 0.333991,1.00451 0.676426,2.00471 1.029566,3.0014 19.662661,55.49549 50.79869,85.36015 52.239031,71.46127 0.596331,-5.75439 -34.198525,-76.98854 5.972313,-116.1095 6.924144,-6.74317 16.75229,4.61518 24.31742,23.20331 a 14.106648,14.106648 0 0 1 10.48551,13.63379 14.106648,14.106648 0 0 1 -3.34783,9.12339 c 0.6018,2.58531 1.14891,5.21408 1.63235,7.86929 5.06416,27.81364 3.53534,46.09785 5.70486,45.55034 15.22706,-3.84279 6.48325,-80.73586 18.04443,-107.78709 5.39779,-12.62988 20.22731,-6.30791 24.1941,6.55984 4.56558,14.81007 1.83247,47.71862 8.35848,45.22191 9.82138,-3.75749 18.6707,-36.49447 20.39177,-49.69627 0.45867,-3.51834 0.80545,-7.0706 1.06142,-10.60329 a 11.562826,13.87539 0 0 1 -6.39357,-12.41163 11.562826,13.87539 0 0 1 6.93262,-12.71506 c -0.13386,-6.01055 -0.41771,-11.44594 -0.70116,-15.91603 a 11.562826,13.87539 0 0 1 -6.96308,-12.7303 11.562826,13.87539 0 0 1 5.36401,-11.711805 C 191.72419,73.243784 184.37165,56.996072 173.51034,43.88747 A 38.388589,22.894396 23.937353 0 1 140.11945,40.265282 38.388589,22.894396 23.937353 0 1 113.23018,11.613424 c -2.85011,-0.277312 -5.73945,-0.418477 -8.66056,-0.418477 z" />
+      <ellipse
+         style="fill:#505050;fill-opacity:1;stroke:#c44c4c;stroke-width:0;stroke-dasharray:none;stroke-opacity:0.52307701"
+         id="path27-7"
+         ry="19.084633"
+         rx="12.314576"
+         cy="88.470337"
+         cx="124.06036" />
+      <ellipse
+         style="fill:#505050;fill-opacity:1;stroke:#c44c4c;stroke-width:0;stroke-dasharray:none;stroke-opacity:0.52307701"
+         id="path27-7-2"
+         ry="19.084633"
+         rx="12.314576"
+         cy="89.837013"
+         cx="76.770538" />
+      <path
+         style="fill:none;fill-opacity:1;stroke:#505050;stroke-width:10.2186;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1"
+         d="m 73.704401,55.492322 c 0,0 13.333028,-5.051445 28.088599,-5.050821 13.73598,5.83e-4 26.35735,4.745003 26.35735,4.745003 v 0 0 0"
+         id="path28"
+         sodipodi:nodetypes="cssccc" />
+    </g>
+  </g>
+</svg>
