@@ -29,6 +29,10 @@ window/main_scene="uid://dwsh18avgao7x"
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
+[global_group]
+
+game_object=""
+
 [input]
 
 press={

@@ -10,11 +10,16 @@ func _ready() -> void:
 	for i in range(10):
 		$RestartTextEndScreen.modulate.a += 0.1
 		await get_tree().create_timer(0.01).timeout
-	await get_tree().create_timer(1).timeout
 	$ResetText.modulate.a = 0
 	$ResetText.visible = true
 	for i in range(10):
 		$ResetText.modulate.a += 0.1
+		await get_tree().create_timer(0.01).timeout
+		$Label.modulate.a = 0
+		$Label.visible = true
+		$Label.text = "at " + str(roundi(((Global.time / Global.beat_times[Global.beat_times.size() - 1]) * 100))) + "%"
+	for i in range(10):
+		$Label.modulate.a += 0.1
 		await get_tree().create_timer(0.01).timeout
 	finished_animation = true
 

@@ -1,11 +1,16 @@
 [gd_scene format=3 uid="uid://dwsh18avgao7x"]
 
+[ext_resource type="Script" uid="uid://in2riq0m0rts" path="res://code/timekeeper.gd" id="1_w3fie"]
 [ext_resource type="PackedScene" uid="uid://v2tnk32e6nxo" path="res://scenes/ball.tscn" id="1_yqjtg"]
 [ext_resource type="AudioStream" uid="uid://bel7wb5mw20kk" path="res://music/Timekeeper.mp3" id="2_lnu2h"]
 [ext_resource type="Script" uid="uid://bmouxky4j2v7e" path="res://code/camera_2d.gd" id="3_w3fie"]
+[ext_resource type="Texture2D" uid="uid://dgvmerfnr2ity" path="res://art/stars.svg" id="4_kvupb"]
 [ext_resource type="Texture2D" uid="uid://cdy6xjj6q4a0l" path="res://art/bg.svg" id="4_xlmnl"]
+[ext_resource type="Material" uid="uid://dwv8pa83pkrr8" path="res://scenes/Star_particles.tres" id="7_474rb"]
+[ext_resource type="Script" uid="uid://w01m0ejjd8t6" path="res://code/stars.gd" id="8_ynrta"]
 
-[node name="game" type="Node2D" unique_id=346863489]
+[node name="timekeeper" type="Node2D" unique_id=346863489]
+script = ExtResource("1_w3fie")
 
 [node name="Ball" parent="." unique_id=745081321 instance=ExtResource("1_yqjtg")]
 
@@ -14,7 +19,7 @@ stream = ExtResource("2_lnu2h")
 volume_db = 0.912
 playback_type = 1
 
-[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Ball" unique_id=1646171152]
+[node name="Camera Updater" type="RemoteTransform2D" parent="Ball" unique_id=1646171152]
 remote_path = NodePath("../../Camera2D")
 update_rotation = false
 
@@ -28,6 +33,14 @@ script = ExtResource("3_w3fie")
 
 [node name="Bg" type="Sprite2D" parent="Camera2D" unique_id=420553334]
 z_index = -10
-position = Vector2(521.4995, -43596.5)
+position = Vector2(253, -43811.004)
 scale = Vector2(41.227966, 105.060555)
 texture = ExtResource("4_xlmnl")
+
+[node name="Stars" type="GPUParticles2D" parent="." unique_id=35226847]
+amount = 500
+texture = ExtResource("4_kvupb")
+lifetime = 40.0
+visibility_rect = Rect2(-500, -500, 1000, 1000)
+process_material = ExtResource("7_474rb")
+script = ExtResource("8_ynrta")

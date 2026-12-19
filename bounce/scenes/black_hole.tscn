@@ -9,8 +9,8 @@ radius = 39.20459
 collision_layer = 8
 
 [node name="Blackyhole" type="Sprite2D" parent="." unique_id=1957114007]
-position = Vector2(8.000004, -5)
-scale = Vector2(0.16139895, 0.16139896)
+position = Vector2(13, -9)
+scale = Vector2(0.3, 0.3)
 texture = ExtResource("1_fhwcw")
 region_enabled = true
 region_rect = Rect2(5441, 6866, 1158, 1190)

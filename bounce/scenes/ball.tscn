@@ -25,11 +25,11 @@ shape = SubResource("CircleShape2D_2eote")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=396584896]
 z_index = -1
-amount = 64
-lifetime = 5.0
+amount = 16
+lifetime = 3.0
 gravity = Vector2(0, 0)
-scale_amount_min = 15.0
-scale_amount_max = 15.0
+scale_amount_min = 0.05
+scale_amount_max = 0.05
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

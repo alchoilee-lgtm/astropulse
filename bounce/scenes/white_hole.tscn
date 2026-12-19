@@ -9,8 +9,8 @@ radius = 39.20459
 collision_layer = 8
 
 [node name="Whiteyhole" type="Sprite2D" parent="." unique_id=1574007009]
-position = Vector2(-1, -3)
-scale = Vector2(0.161, 0.161)
+position = Vector2(-1, -4)
+scale = Vector2(0.16, 0.16)
 texture = ExtResource("1_gbg4l")
 region_enabled = true
 region_rect = Rect2(5333, 8032, 1110, 1158)
