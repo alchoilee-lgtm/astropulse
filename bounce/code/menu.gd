@@ -28,4 +28,4 @@ func _process(delta: float) -> void:
 				await get_tree().create_timer(0.1).timeout
 				$Play.modulate = Color(1, 1, 1)
 				await get_tree().create_timer(0.1).timeout
-			get_tree().change_scene_to_file("res://scenes/timekeeper.tscn")
+			get_tree().change_scene_to_file("res://scenes/level_selector.tscn")

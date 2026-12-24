@@ -9,7 +9,7 @@
 
 [node name="Music" type="AudioStreamPlayer" parent="ball placer" unique_id=1634528615]
 stream = ExtResource("2_gqp6l")
-pitch_scale = 0.75
+pitch_scale = 0.25
 
 [node name="Camera2D" type="Camera2D" parent="ball placer" unique_id=709296802]
 position_smoothing_enabled = true

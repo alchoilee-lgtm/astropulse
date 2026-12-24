@@ -2,34 +2,37 @@
 
 [ext_resource type="Script" uid="uid://dsg7aw44enqvr" path="res://code/ball.gd" id="1_41u45"]
 [ext_resource type="Texture2D" uid="uid://bpv2gwdq7741h" path="res://art/player10.svg" id="2_cxlvu"]
+[ext_resource type="Texture2D" uid="uid://bbgg3we06pibd" path="res://art/trail.svg" id="3_f7cbr"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2eote"]
 radius = 42.0119
 
 [node name="Ball" type="Area2D" unique_id=745081321]
 z_index = 1
+position = Vector2(-1, 0)
 collision_mask = 11
 script = ExtResource("1_41u45")
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1295533450]
+shape = SubResource("CircleShape2D_2eote")
+
 [node name="Player10" type="Sprite2D" parent="." unique_id=790275634]
 modulate = Color(18.892157, 18.892157, 18.892157, 1)
-position = Vector2(-9.536743e-07, -5.684342e-14)
+position = Vector2(-7.6293945e-06, -5.684342e-14)
 rotation = 1.5707964
 scale = Vector2(0.11742525, 0.11742527)
 texture = ExtResource("2_cxlvu")
 region_enabled = true
 region_rect = Rect2(4230, 7902, 759, 757)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1295533450]
-shape = SubResource("CircleShape2D_2eote")
-
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=396584896]
 z_index = -1
-amount = 16
+amount = 64
+texture = ExtResource("3_f7cbr")
 lifetime = 3.0
 gravity = Vector2(0, 0)
-scale_amount_min = 0.05
-scale_amount_max = 0.05
+scale_amount_min = 0.02
+scale_amount_max = 0.02
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

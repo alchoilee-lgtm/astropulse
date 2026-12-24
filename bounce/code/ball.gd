@@ -17,11 +17,11 @@ var released_planet = false
 var half_curved_line_time = (0.5 * PI * 150) / 1600.0
 var ideal_position
 var offset_correction = Vector2.ZERO
-
-
+var countdown = preload("res://scenes/countdown.tscn")
+var current_speed = 800.0
 
 func _ready() -> void:
-	position = Vector2(540, 559)
+	position = Vector2(0, 0)
 	Global.player_pos = position
 	Global.dead = false
 
@@ -72,6 +72,9 @@ func _physics_process(delta: float) -> void:
 	
 	if start == 0:
 		if Input.is_action_just_pressed("press"):
+			var new_countdown = countdown.instantiate()
+			get_parent().add_child(new_countdown)
+			await get_tree().create_timer(1.5).timeout
 			jumped_this_frame = true
 			$Timekeeper.play()
 			start = 1
@@ -88,32 +91,44 @@ func _physics_process(delta: float) -> void:
 	last_time = current_time
 	Global.time = current_time
 	
-	if Global.point_types[Global.jump + 1] == 2 and abs(current_time - Global.beat_times[Global.jump + 1]) <= 0.05:
-		Global.jump += 1
-		jumped_this_frame = true
-		_turn_90_degrees()
-		position = Global.positions[Global.jump]
-		if current_time < Global.beat_times[Global.jump]:
-				position -= transform.x * ((Global.beat_times[Global.jump] - current_time) * 800) #offsets palyer backward when pressed early
-		if current_time > Global.beat_times[Global.jump]:
-				position += transform.x * ((current_time - Global.beat_times[Global.jump]) * 800)#offsets player forward when pressed earl
-		offset_correction = Vector2.ZERO
+	if Global.point_types[Global.jump + 1] == 2:
+		if abs(current_time - Global.beat_times[Global.jump + 1]) <= 0.01:
+			Global.jump += 1
+			jumped_this_frame = true
+			_turn_90_degrees()
+			position = Global.positions[Global.jump]
+			if current_time < Global.beat_times[Global.jump]:
+					position -= transform.x * ((Global.beat_times[Global.jump] - current_time) * current_speed) #offsets palyer backward when pressed early
+			if current_time > Global.beat_times[Global.jump]:
+					position += transform.x * ((current_time - Global.beat_times[Global.jump]) * current_speed)#offsets player forward when pressed earl
+			offset_correction = Vector2.ZERO
+		elif Input.is_action_just_pressed("press"):
+			_die()
 	
-	if Input.is_action_just_pressed("press") and Global.jump < Global.positions.size() and Global.point_types[Global.jump + 1] == 0 : #if space pressed and current jump is less than the size of positions list
+	if Input.is_action_just_pressed("press"):
+		var beat = Global.beat_times[Global.jump + 1]
+		var target = Global.positions[Global.jump + 1]
+	
+	if Input.is_action_just_pressed("press") and Global.jump < Global.positions.size() and (Global.point_types[Global.jump + 1] == 0 or Global.point_types[Global.jump + 1] == -3 or Global.point_types[Global.jump + 1] == 3): #if space pressed and current jump is less than the size of positions list
 		jumped_this_frame = true
 		if not touching == 1:
 			_turn_90_degrees() #turn direction
 		if abs(current_time - Global.beat_times[Global.jump + 1]) <= hit_window:
 			Global.jump += 1
+			print(Global.jump)
 			var time_diff = current_time - Global.beat_times[Global.jump]
-			var target_pos = Global.positions[Global.jump] + transform.x * (time_diff * 800.0)
+			var target_pos = Global.positions[Global.jump] + transform.x * (time_diff * current_speed)
 			offset_correction = position - target_pos
 		elif touching == 0:
 			_die()
+		if Global.point_types[Global.jump] == 3:
+			current_speed += 200.0
+		if Global.point_types[Global.jump] == -3:
+			current_speed -= 200.0
 	
 	if Global.button_clicked == 2:
-		if Global.point_types[Global.jump + 1] == 0 or Global.point_types[Global.jump + 1] == 2:
-			position += transform.x * 800 * delta
+		if Global.point_types[Global.jump + 1] == 0 or Global.point_types[Global.jump + 1] == 2 or Global.point_types[Global.jump + 1] == -3 or Global.point_types[Global.jump + 1] == 3:
+			position += transform.x * current_speed * delta
 			var next_offset = offset_correction.lerp(Vector2.ZERO, min(1.0, delta * 18.0))
 			position -= (offset_correction - next_offset)
 			offset_correction = next_offset
@@ -145,7 +160,7 @@ func _physics_process(delta: float) -> void:
 			
 			if Global.started_rotating == 0:
 				turned_on_planet = false
-				position += transform.x * 800 * delta
+				position += transform.x * current_speed * delta
 				var next_offset = offset_correction.lerp(Vector2.ZERO, min(1.0, delta * 18.0))
 				position -= (offset_correction - next_offset)
 				offset_correction = next_offset

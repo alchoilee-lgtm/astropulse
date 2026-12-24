@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bg631bgnpiuu"]
+
+[ext_resource type="Script" uid="uid://c3nv064nfvmam" path="res://code/level_selector.gd" id="1_tr5s6"]
+[ext_resource type="Texture2D" uid="uid://bbgg3we06pibd" path="res://art/trail.svg" id="2_rqfkl"]
+[ext_resource type="Texture2D" uid="uid://bs5jywybd07wb" path="res://art/planetring.svg" id="3_vj03c"]
+
+[node name="level_selector" type="Node2D" unique_id=1886375207]
+script = ExtResource("1_tr5s6")
+
+[node name="Timekeeper" type="Sprite2D" parent="." unique_id=1155851085]
+position = Vector2(565, 573)
+scale = Vector2(0.08816122, 0.088161215)
+texture = ExtResource("2_rqfkl")
+
+[node name="blank" type="Sprite2D" parent="." unique_id=229763272]
+position = Vector2(705, 349)
+scale = Vector2(0.08816122, 0.088161215)
+texture = ExtResource("2_rqfkl")
+
+[node name="blank2" type="Sprite2D" parent="." unique_id=1704147269]
+position = Vector2(428, 181)
+scale = Vector2(0.08816122, 0.088161215)
+texture = ExtResource("2_rqfkl")
+
+[node name="blank3" type="Sprite2D" parent="." unique_id=955951084]
+position = Vector2(895, -39)
+scale = Vector2(0.08816122, 0.088161215)
+texture = ExtResource("2_rqfkl")
+
+[node name="blank4" type="Sprite2D" parent="." unique_id=10977232]
+position = Vector2(668, -333)
+scale = Vector2(0.08816122, 0.088161215)
+texture = ExtResource("2_rqfkl")
+
+[node name="Planetring" type="Sprite2D" parent="." unique_id=1314375572]
+position = Vector2(566, 569)
+scale = Vector2(0.12785074, 0.12785077)
+texture = ExtResource("3_vj03c")
+region_enabled = true
+region_rect = Rect2(4335, 7148, 1240, 1250)
+
+[node name="Camera2D" type="Camera2D" parent="Planetring" unique_id=419962666]
+position_smoothing_enabled = true

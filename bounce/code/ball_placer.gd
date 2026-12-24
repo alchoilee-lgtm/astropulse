@@ -8,7 +8,7 @@ var positions = []
 
 
 func _ready() -> void:
-	position = Vector2(540.0, 559.0)
+	position = Vector2(0, 0)
 	var index = positions.size()
 	for i in index:
 		var asteroid_clone = asteroid.instantiate()
@@ -18,7 +18,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed("ui_accept"):
+	if Input.is_action_just_pressed("press"):
 		Global.button_clicked = 1
 		positions.append(round(position))
 		print(positions)
@@ -37,7 +37,7 @@ func _physics_process(delta: float) -> void:
 			direction = -1
 			Global.button_clicked = 2
 	if Global.button_clicked == 2:
-		position += transform.x * 600 * delta
+		position += transform.x * 200 * delta
 
 
 func _on_area_entered(area: Area2D) -> void:
