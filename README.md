@@ -5,7 +5,7 @@ A game about a pentagon drifiting in space, pressing on the beat and collecting 
 
 
 # where to play the game (download required)
-[Astropulse](https://inzpire.itch.io/astropulse))
+[Astropulse](https://inzpire.itch.io/astropulse)
 
 # programs used
 I used Inkscape for art, google drawings for some fonts, and Godot to make the game
