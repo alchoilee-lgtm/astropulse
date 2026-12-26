@@ -26,7 +26,16 @@ It started off as a game where you press space to launch a ball and watch it go 
 9) play the game
 
 **For Windows**
-Will fill in
+1. Download the file called "windows.zip".
+2. Locate it in File Explorer right-click on it and click Extract All
+3. This will make a new folder
+4. Open the newly extracted folder. Inside is an application called "bounce.exe" and some other stuff
+5. Double-click "bounce.exe".
+6. If it works, then play the game, but if your system blocks you, keep following these instructions:
+7. press the More info text on the pop-up.
+8. press the run anyway button that appears at the bottom.
+9. play the game
+
 
 # Ai declaration
 I used ai for debugging, and also as a sort of teacher to teach me how to do complex things in godot like get the current time in a song or some formulas, as well as automating some tasks like putting Vector2 infront of coordinates. For example it would turn "(32, 234), (54, 345)" into "Vector2(32, 234), Vector2(54, 345)"
